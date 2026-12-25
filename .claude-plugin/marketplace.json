@@ -1,0 +1,8 @@
+{
+  "name": "launch-board",
+  "description": "多平台发片排程台",
+  "owner": { "name": "財富小全" },
+  "plugins": [
+    { "name": "launch-board", "source": "./", "description": "可拖拽的多平台发片排程台，用一张 CSV 表维护" }
+  ]
+}

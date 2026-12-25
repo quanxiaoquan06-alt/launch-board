@@ -1,0 +1,16 @@
+{
+  "name": "launch-board",
+  "version": "1.0.0",
+  "description": "多平台发片排程台：可拖拽的内容日历网页，用一张 CSV 表维护。Multi-platform video launch board with drag-and-drop scheduling.",
+  "license": "MIT",
+  "keywords": [
+    "content-calendar",
+    "video",
+    "scheduling",
+    "creator"
+  ],
+  "author": {
+    "name": "財富小全",
+    "url": "https://www.youtube.com/channel/UCLO7VqYnwIb2cpkVEhaNaBQ"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "my-board",
+  "brand": "我的频道",
+  "boardName": "发片排程台",
+  "timezone": "Asia/Shanghai",
+  "timezoneName": "北京时间",
+  "longName": "长片",
+  "shortName": "短片",
+  "clashMinutes": 15,
+  "topicPerDay": 2,
+  "slots": [
+    { "t": "09:00", "power": 1 },
+    { "t": "12:00", "power": 3 },
+    { "t": "18:00", "power": 4 },
+    { "t": "20:00", "long": true },
+    { "t": "21:00", "power": 5 }
+  ],
+  "platforms": [
+    { "name": "YouTube", "url": "https://studio.youtube.com" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/tiktokstudio/content", "lock": true, "extraSlots": ["16:00", "22:30"] },
+    { "name": "B站", "url": "https://member.bilibili.com/platform/upload-manager/article", "longOnly": true },
+    { "name": "抖音", "url": "https://creator.douyin.com/creator-micro/content/manage", "minLead": 120, "maxDays": 14 },
+    { "name": "视频号", "url": "https://channels.weixin.qq.com/platform/post/list" },
+    { "name": "小红书", "url": "https://creator.xiaohongshu.com/new/note-manager" }
+  ]
+}

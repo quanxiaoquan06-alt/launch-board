@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>发片排程台</title>
+<meta name="claude:search" content="多平台发片排程台。每个平台一条轨道，把未排程的视频拖到时段上就排好，已上传的也能拖去改期；还能查片库、各平台粉丝和播放数、待定视频和操作记录。深色石墨底、液态金属与荧光黄绿的界面；又叫内容日历、排程表、content calendar。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200..700&family=Noto+Sans+SC:wght@300..700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#board"><b id="brand"></b><span id="mark">发片排程台</span></a>
+  <nav id="nav" aria-label="页面">
+    <a href="#board">排程台</a><a href="#library">片库</a><a href="#stats">数据</a><a href="#pending">待定<i id="nPend"></i></a><a href="#log">记录</a>
+  </nav>
+  <p id="sync">连接中</p>
+</header>
+
+<main>
+  <section id="v-board">
+    <div id="hero">
+      <canvas id="metal" aria-hidden="true"></canvas>
+      <div class="next">
+        <p class="lead" id="nxLead">下一支发片</p>
+        <div id="clock" role="timer" aria-label="距离下一支发片"></div>
+        <ul id="nxList"></ul>
+      </div>
+      <div id="nxCover" aria-hidden="true"></div>
+    </div>
+
+    <div class="bar">
+      <h1>排程表</h1>
+      <div class="seg" id="mode" role="group" aria-label="显示范围">
+        <button data-m="1">1 天</button><button data-m="3">3 天</button><button data-m="7">7 天</button><button data-m="all">全部</button>
+      </div>
+      <div class="step"><button id="prev" aria-label="往前">‹</button><button id="goNow">现在</button><button id="next" aria-label="往后">›</button></div>
+      <button id="gap" class="link"></button>
+      <ul class="key"><li class="k-plan">待执行、待改期</li><li class="k-sched">已上传</li><li class="k-done">已发</li></ul>
+    </div>
+    <div id="track"><div id="tdays"></div><div id="thumb" tabindex="0" role="slider" aria-label="左右移动排程时间" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="hd l" tabindex="0" role="slider" aria-label="左端，拖动改变看到的天数" aria-valuemin="0" aria-valuenow="0"></span><span class="hd r" tabindex="0" role="slider" aria-label="右端，拖动改变看到的天数" aria-valuemin="0" aria-valuenow="0"></span></div></div>
+    <div id="board"><div id="rail"></div><div id="scroll" tabindex="0" aria-label="排程时间轴，可左右滚动"><div id="days"></div><div id="nowline" aria-hidden="true"><b></b></div></div></div>
+    <div id="exec" hidden></div>
+  </section>
+
+  <section id="v-library" hidden>
+    <div class="head"><h1>片库</h1><p id="libSum"></p><div class="seg" id="libSort" role="group" aria-label="排序"><button data-s="at">最新</button><button data-s="v">观看最多</button></div></div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="搜索片名、题材、备注" aria-label="搜索">
+      <div class="chips" id="fType"></div>
+      <div class="chips" id="fPlat"></div>
+    </div>
+    <div id="lib"></div>
+  </section>
+
+  <section id="v-stats" hidden>
+    <div class="head"><h1>平台数据</h1><p id="stSum"></p><div class="seg" id="trSeg" role="group" aria-label="曲线范围"><button data-tr="30">近 30 天</button><button data-tr="0">全部</button></div></div>
+    <div id="stTot"></div>
+    <div id="plats" class="wins"></div>
+  </section>
+
+  <section id="v-pending" hidden>
+    <div class="head"><h1>等你决定</h1><p>标成「待定」的视频先不排。选好后会记下来，Claude 下次同步时写回表格。</p></div>
+    <div id="pend"></div>
+  </section>
+
+  <section id="v-log" hidden>
+    <div class="head"><h1>操作记录</h1><p>谁在什么时候排了片、改了时间、上传完成。</p></div>
+    <ol id="log"></ol>
+  </section>
+</main>
+
+<aside id="dock" aria-label="未排程视频">
+  <div class="dockbar">
+    <div class="seg" id="dockTab" role="group" aria-label="视频来源"><button data-d="new">未排程<i></i></button><button data-d="back">待补发<i></i></button></div>
+    <button id="dockPlat" hidden></button>
+    <p id="dockHint"></p>
+    <button id="copyRun" hidden></button>
+    <button id="dockFold" aria-expanded="true" aria-label="收起未排程区"></button>
+  </div>
+  <div id="cards"></div>
+</aside>
+
+<div id="toast" role="status" hidden></div>
+<dialog id="sheet" aria-labelledby="shT"></dialog>
+<div id="tip" hidden></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
